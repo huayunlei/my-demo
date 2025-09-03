@@ -38,10 +38,11 @@ public class ThreadTest {
                 0L, TimeUnit.MILLISECONDS,
                 new LinkedBlockingQueue<>(100), namedThreadFactory);
         // 遍历所有中心，为每一个centerId提交一条任务到线程池
-        Future future = statsThreadPool.submit(new StatsJob(1));
-//        future.get();
-//        System.out.println("end");
 //        statsThreadPool.execute(new StatsJob(1));
+        Future future = statsThreadPool.submit(new StatsJob(1));
+        System.out.println(future.get());
+        System.out.println("end");
+        statsThreadPool.shutdown();
 
     }
 
